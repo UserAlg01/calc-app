@@ -1,5 +1,5 @@
 const express = require('express');
-const { add, sub, multiply } = require('./calc');
+const { add, sub, multiply, divide } = require('./calc');
 
 const app = express();
 app.use(express.json());
@@ -21,6 +21,16 @@ app.post('/sub', (req, res) => {
 app.post('/multiply', (req, res) => {
   const { a, b } = req.body;
   res.json({ result: multiply(a, b) });
+});
+
+app.post('/divide', (req, res) => {
+  const { a, b } = req.body;
+
+  try {
+    res.json({ result: divide(a, b) });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
 });
 
 const PORT = process.env.PORT || 3000;
